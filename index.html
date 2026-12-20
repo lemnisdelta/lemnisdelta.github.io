@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LemnisDelta | Security leadership and learning</title>
+<meta name="description" content="LemnisDelta provides virtual CISO services, security programme development and practical security education. New Zealand-based.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1b2a'/%3E%3Cpath d='M32 14 L50 48 H14 Z' fill='none' stroke='%2341c9b4' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0d1b2a;
+    --bg-alt: #112236;
+    --card: #15293f;
+    --line: #23405e;
+    --text: #e6edf3;
+    --muted: #9fb3c8;
+    --accent: #41c9b4;
+    --accent-dark: #2a9d8b;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(13, 27, 42, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--text); font-weight: 650; font-size: 1.15rem; letter-spacing: 0.02em; }
+  .brand:hover { text-decoration: none; }
+  .brand svg { width: 40px; height: 24px; }
+  nav ul { display: flex; gap: 28px; list-style: none; }
+  nav a { color: var(--muted); font-size: 0.95rem; }
+  nav a:hover { color: var(--text); text-decoration: none; }
+
+  /* Hero */
+  .hero { padding: 110px 0 90px; }
+  .eyebrow { color: var(--accent); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.15; font-weight: 700; max-width: 760px; margin-bottom: 24px; }
+  .hero p { color: var(--muted); font-size: 1.2rem; max-width: 640px; margin-bottom: 36px; }
+  .btn {
+    display: inline-block; padding: 13px 26px; border-radius: 6px;
+    background: var(--accent); color: #062019; font-weight: 650;
+  }
+  .btn:hover { background: var(--accent-dark); text-decoration: none; color: #fff; }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); margin-left: 12px; }
+  .btn-ghost:hover { background: var(--card); color: var(--text); }
+
+  /* Sections */
+  section { padding: 84px 0; }
+  section.alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-size: 2rem; font-weight: 700; margin-bottom: 14px; }
+  .lead { color: var(--muted); max-width: 680px; margin-bottom: 44px; font-size: 1.08rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 28px; }
+  .card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .card p { color: var(--muted); font-size: 0.98rem; }
+  .icon { width: 36px; height: 36px; margin-bottom: 16px; color: var(--accent); }
+
+  /* Name / approach */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .symbols { display: flex; gap: 22px; }
+  .symbol { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 26px; text-align: center; }
+  .symbol .glyph { font-size: 3rem; color: var(--accent); line-height: 1; margin-bottom: 12px; }
+  .symbol strong { display: block; margin-bottom: 6px; }
+  .symbol span { color: var(--muted); font-size: 0.92rem; }
+
+  /* Background */
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; margin-top: 8px; }
+  .fact { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; }
+  .fact .num { font-size: 1.9rem; font-weight: 700; }
+  .fact .label { color: var(--muted); font-size: 0.95rem; }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact .lead { margin-left: auto; margin-right: auto; }
+  .email { font-size: 1.4rem; font-weight: 600; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 0.88rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 760px) {
+    nav ul { display: none; }
+    .split { grid-template-columns: 1fr; }
+    .hero { padding: 72px 0 60px; }
+    .btn-ghost { margin-left: 0; margin-top: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="LemnisDelta home">
+      <svg viewBox="0 0 80 48" fill="none" stroke="#41c9b4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M40 24 C30 8, 6 8, 6 24 C6 40, 30 40, 40 24 C50 8, 74 8, 74 24 C74 40, 50 40, 40 24 Z"/>
+      </svg>
+      LemnisDelta
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#learning">Learning</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Security advisory &amp; education</p>
+      <h1>Senior security leadership, without the full-time overhead.</h1>
+      <p>LemnisDelta provides virtual CISO services and practical security education for organisations that need experienced security direction, and for people building their own careers in the field.</p>
+      <a class="btn" href="#contact">Start a conversation</a>
+      <a class="btn btn-ghost" href="#services">What we do</a>
+    </div>
+  </section>
+
+  <section id="services" class="alt">
+    <div class="wrap">
+      <h2>Services</h2>
+      <p class="lead">Advice that is grounded in recognised frameworks and scaled to what your organisation actually needs.</p>
+      <div class="grid">
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3>Virtual CISO</h3>
+          <p>Ongoing security leadership on a part-time basis: strategy, risk ownership, policy and a steady hand when something goes wrong. And a fresh set of eyes: teams who know their systems intimately develop blind spots, and those pushing for change often need independent validation to get it over the line.</p>
+        </div>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg>
+          <h3>Assessment &amp; roadmap</h3>
+          <p>A review of your security posture against an appropriate framework, such as NIST CSF, ISO 27001 or the NZISM, with a prioritised roadmap. As high-level or as detailed as you need.</p>
+        </div>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+          <h3>Programme building</h3>
+          <p>Standing up a security function from the ground up: priorities, tooling decisions, processes and the reporting that keeps it on track.</p>
+        </div>
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-6 7 6v11"/><path d="M10 21v-6h4v6"/></svg>
+          <h3>Board &amp; executive briefings</h3>
+          <p>Clear, decision-ready explanations of cyber risk for boards and leadership teams, without the jargon.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap split">
+      <div>
+        <h2>The name is the approach</h2>
+        <p class="lead" style="margin-bottom:0">Security is not a project with an end date. It is a continuous cycle of assessing, improving and measuring. <strong style="color:var(--text)">Lemnis</strong>, from the lemniscate (&infin;), stands for that ongoing loop. <strong style="color:var(--text)">Delta</strong> (&Delta;) stands for change you can actually measure. Every engagement aims for both.</p>
+      </div>
+      <div class="symbols">
+        <div class="symbol"><div class="glyph">&infin;</div><strong>Continuous</strong><span>Security as an ongoing discipline, not a one-off audit.</span></div>
+        <div class="symbol"><div class="glyph">&Delta;</div><strong>Measurable</strong><span>Clear before-and-after, so progress is visible.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learning" class="alt">
+    <div class="wrap">
+      <h2>Learning &amp; mentoring</h2>
+      <p class="lead">Experience is most useful when it is shared. Alongside advisory work, LemnisDelta helps people and teams build real security capability.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Mentoring</h3>
+          <p>One-to-one guidance for people moving into security or stepping up into leadership roles.</p>
+        </div>
+        <div class="card">
+          <h3>Team workshops</h3>
+          <p>Practical sessions that help technical and non-technical staff understand the threats they face and what to do about them.</p>
+        </div>
+        <div class="card">
+          <h3>Learning resources</h3>
+          <p>Guides, explainers and walkthroughs that take people from first principles to working knowledge. Coming soon.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="background">
+    <div class="wrap">
+      <h2>Background</h2>
+      <p class="lead">LemnisDelta is led by a CISSP-certified security leader with experience across defence networks, government, financial services, healthcare, retail and enterprise IT, including building security functions from scratch and advising at board level.</p>
+      <div class="facts">
+        <div class="fact"><div class="num">30 yrs</div><div class="label">in technology and security</div></div>
+        <div class="fact"><div class="num">CISSP</div><div class="label">certified</div></div>
+        <div class="fact"><div class="num">6 sectors</div><div class="label">defence, government, finance, healthcare, retail, enterprise</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p class="lead">Whether you need security leadership, an independent assessment, or guidance on your own path in security, start with an email.</p>
+      <a class="email" href="mailto:contact@lemnisdelta.com">contact@lemnisdelta.com</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 LemnisDelta</span>
+    <span>New Zealand</span>
+  </div>
+</footer>
+
+</body>
+</html>
